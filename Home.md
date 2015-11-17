@@ -49,4 +49,5 @@ Monitor messages will always list the `pvname`, and the latest value of the PV. 
 If you no longer want monitor updates from a PV, send a message with the "disconnect" action:
 ```javascript
 { "action":"disconnect", "pv": "myTest:PV" }
+```
 Your disconnect request only needs one parameter: `pv`, which is the name of the PV you wish to disconnect from.  Disconnection requests for PVs which you do not have a connection to are silently ignored.
