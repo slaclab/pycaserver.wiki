@@ -7,17 +7,24 @@ Before you can interact with PVs, you need to establish a websockets connection 
 var ws = new WebSocket("ws://localhost:8888/monitor");
 ```
 
-Once you've connected, you can interact with the server by sending JSON messages.  All messages you send will have an "action" property which tells the server what you want to do.  Other properties vary depending on the action.
+Once you've connected, you interact with the server by sending and receiving JSON messages.  All messages you send will have an "action" property which tells the server what you want to do.  Other properties vary depending on the action.  Continuing the javascript example, you'd want to do something like this:
 ```javascript
-{ "action":"connect", "pv":"myPVName" }
+var msg = JSON.stringify({ "action":"connect", "pv":"myPVName" });
+ws.send(msg);
 ```
 
-The server will send you messages in response to your actions.  Server messages have a "msg_type" property which describes the type of response you are receiving.  Other properties vary depending on the message type.
+The server will send you JSON messages in response to your actions.  Server messages have a "msg_type" property which describes the type of response you are receiving.  Other properties vary depending on the message type.  Messages look something like this:
 ```javascript
-{ "msg_type": "monitor", "pvname": "myTest:PV", "value": "5" }
+{ "msg_type": "connection", "pvname": "myTest:PV", "conn": True }
 ```
-
-
+In javascript, you handle messages by adding an `onmessage` callback function to your websockets connection:
+```javascript
+ws.onmessage = function(event) {
+  var msg = JSON.parse(event.data);
+  //Do something with the message you received
+  console.log(msg["msg_type"]);
+}  
+```
 ###Connecting to PVs
 To connect to a PV, send a message with the "connect" action:
 ```javascript
